@@ -1,0 +1,33 @@
+#include <stdio.h>
+
+unsigned char extractNibble(unsigned char reg, int pos)
+{
+    if (pos == 0)
+        return reg & 0x0F;
+    else if (pos == 1)
+        return (reg >> 4) & 0x0F;
+    else
+        return 0;   // Invalid position
+}
+
+int main()
+{
+    unsigned char reg;
+    int pos;
+
+    printf("Enter register (hex): ");
+    scanf("%hhx", &reg);
+
+    printf("Enter position (0 = lower, 1 = upper): ");
+    scanf("%d", &pos);
+
+    if (pos != 0 && pos != 1)
+    {
+        printf("Invalid position!\n");
+        return 1;
+    }
+
+    printf("Extracted nibble = %d\n", extractNibble(reg, pos));
+
+    return 0;
+}
