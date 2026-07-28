@@ -1,0 +1,21 @@
+1. What is the difference between preemption priority and sub-priority on Cortex-M3, and how does priority grouping split the 4 priority bits between them?
+Preemption priority decides whether one interrupt can stop (interrupt) another interrupt that is already running.
+Sub-priority is used only when two interrupts have the same preemption priority. It decides which one runs first.
+Priority grouping divides the available 4 priority bits between preemption priority and sub-priority. For example, it can split them as 2 bits for preemption and 2 bits for sub-priority, depending on the selected grouping.
+
+2. What register does HAL_NVIC_EnableIRQ() actually write to?
+HAL_NVIC_EnableIRQ() writes to the NVIC Interrupt Set-Enable Register (ISER).
+This register enables the selected interrupt so that the CPU can respond when that interrupt occurs.
+
+3. If two interrupts are pending at the exact same priority, what decides which one runs first?
+If both interrupts have the same preemption priority, the sub-priority decides which interrupt runs first.
+If both preemption priority and sub-priority are also the same, then the interrupt with the lower IRQ number is handled first.
+
+4. What is the difference between an interrupt being "pending" versus "active" in NVIC terms?
+Pending: The interrupt has happened and is waiting for the CPU to handle it.
+Active: The CPU is currently executing the Interrupt Service Routine (ISR) for that interrupt.
+
+In short:
+
+Pending = Waiting to run
+Active = Running now
